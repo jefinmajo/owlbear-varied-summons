@@ -18,7 +18,19 @@
 // Index 0 of every official list is always the canonical token, so a missing or
 // stale index never breaks summoning.
 
-const VARIANTS_URL = '/token-variants.json';
+// Absolute '/token-variants.json' would resolve against the origin root, which
+// breaks when the extension is hosted under a subpath (GitHub Pages project
+// sites). Resolve relative to the current page instead.
+//
+// Guarded for the Node test harness, which imports this module without a DOM.
+function assetUrl(file) {
+  if (typeof document !== 'undefined' && document.baseURI) {
+    return new URL(file, document.baseURI).href;
+  }
+  return `/${file}`;
+}
+
+const VARIANTS_URL = () => assetUrl('token-variants.json');
 const TMT_BASE = 'https://raw.githubusercontent.com/IsThisMyRealName/too-many-tokens-dnd/main';
 
 // How many tokens of the same creature we remember per scene, so that summoning
@@ -29,7 +41,7 @@ let indexPromise = null;
 
 export function loadVariantIndex() {
   if (!indexPromise) {
-    indexPromise = fetch(VARIANTS_URL)
+    indexPromise = fetch(VARIANTS_URL())
       .then(response => (response.ok ? response.json() : { books: {}, monsters: {}, variety: {} }))
       .catch(() => ({ books: {}, monsters: {}, variety: {} }));
   }
