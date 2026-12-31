@@ -303,5 +303,30 @@ console.log('\n== data integrity ==');
   check(`coverage: ${711 - neither}/711 monsters have 2+ tokens`, neither <= 50, `(${neither} uncovered)`);
 }
 
+console.log('\n== malformed index degrades instead of throwing ==');
+{
+  const bad = {
+    books: {},
+    monsters: {},
+    variety: {
+      Guard: 'not-an-array',
+      Veteran: [null, ['ok', 2], ['bad', 'nope'], 42, ['x']],
+    },
+  };
+  let threw = false;
+  let count = -1;
+  try {
+    count = varietyCount(bad, 'Guard');
+    varietyCount(bad, 'Veteran');
+    varietyOptions(bad, 'Guard');
+    varietyOptions(bad, 'Veteran');
+  } catch { threw = true; }
+  check('does not throw on junk variety data', !threw);
+  check('non-array variety yields 0', count === 0, `(got ${count})`);
+  check('partial junk still yields the valid families',
+    varietyOptions(bad, 'Veteran').length === 2,
+    `(got ${varietyOptions(bad, 'Veteran').length})`);
+}
+
 console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`);
 process.exit(failures === 0 ? 0 : 1);

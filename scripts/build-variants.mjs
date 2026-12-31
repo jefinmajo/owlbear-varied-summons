@@ -147,6 +147,15 @@ function sanitize(name) {
   return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
+// Upstream directory names come from a third-party repo and are only filtered
+// as `[^/]+`, so quotes and angle brackets can pass through. Constrain them to
+// a conservative charset before they end up in URLs or generated HTML.
+const SAFE_SOURCE = /^[A-Za-z0-9_-]+$/;
+
+function isSafeSource(source) {
+  return typeof source === 'string' && SAFE_SOURCE.test(source);
+}
+
 async function fetchTree(url, cacheName, label) {
   const cachePath = path.join(ROOT, '.cache', cacheName);
   if (fs.existsSync(cachePath)) {
@@ -297,6 +306,7 @@ async function main() {
     .filter(t => {
       if (RESKIN_BOOKS.has(t.source)) return false;
       if (reskinned.has(`${t.source}/${t.base}`)) return false;
+      if (!isSafeSource(t.source)) return false;
       return true;
     });
   console.log(`${tokens.length} usable 5etools tokens`);

@@ -46,19 +46,30 @@ export function bookName(index, source) {
 
 // Expands one monster's compact variety families into concrete art options.
 // Called per selection, not for the whole index.
+//
+// The index is generated data served from our own origin, so this is about
+// robustness rather than trust: a stale or malformed file should degrade to
+// "no alternates" instead of throwing in the middle of a summon.
 export function varietyOptions(index, name) {
   const families = (index && index.variety && index.variety[name]) || [];
+  if (!Array.isArray(families)) return [];
   const options = [];
 
   const push = tokenName => options.push({ source: 'TMT', name: tokenName, folder: name });
 
-  for (const [prefix, indices] of families) {
+  for (const family of families) {
+    if (!Array.isArray(family) || family.length < 2) continue;
+    const [prefix, indices] = family;
+    if (typeof prefix !== 'string') continue;
+
     if (Array.isArray(indices)) {
-      for (const i of indices) push(`${prefix} (${i})`);
+      for (const i of indices) {
+        if (Number.isFinite(i)) push(`${prefix} (${i})`);
+      }
     } else if (indices === 0) {
       // Single file with no numeric suffix.
       push(prefix);
-    } else {
+    } else if (Number.isFinite(indices) && indices > 0) {
       for (let i = 1; i <= indices; i++) push(`${prefix} (${i})`);
     }
   }
@@ -69,10 +80,13 @@ export function varietyOptions(index, name) {
 // Number of variety tokens available without expanding the list.
 export function varietyCount(index, name) {
   const families = (index && index.variety && index.variety[name]) || [];
+  if (!Array.isArray(families)) return 0;
   let total = 0;
-  for (const [, indices] of families) {
+  for (const family of families) {
+    if (!Array.isArray(family) || family.length < 2) continue;
+    const [, indices] = family;
     if (Array.isArray(indices)) total += indices.length;
-    else total += Math.max(indices, 1);
+    else if (Number.isFinite(indices)) total += Math.max(indices, 1);
   }
   return total;
 }

@@ -16,16 +16,21 @@ if (monsters.length === 0) {
 }
 
 const rows = [];
+// Upstream names are third-party data; escape before they land in HTML.
+const esc = s => String(s).replace(/[&<>"']/g, c => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+
 for (const monster of monsters) {
   const entries = idx.monsters[monster] || [{ source: idx.books ? 'MM' : 'MM', name: monster }];
   const cells = entries.map(e => {
-    const url = `${BASE}/${e.source}/${encodeURIComponent(e.name.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}.webp`;
+    const url = `${BASE}/${encodeURIComponent(e.source)}/${encodeURIComponent(e.name.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}.webp`;
     return `<figure>
-      <img src="${url}" alt="${e.name}">
-      <figcaption><strong>${e.source}</strong><br>${e.name}</figcaption>
+      <img src="${esc(url)}" alt="${esc(e.name)}">
+      <figcaption><strong>${esc(e.source)}</strong><br>${esc(e.name)}</figcaption>
     </figure>`;
   }).join('\n');
-  rows.push(`<section><h2>${monster} <span>(${entries.length} token${entries.length === 1 ? '' : 's'})</span></h2><div class="row">${cells}</div></section>`);
+  rows.push(`<section><h2>${esc(monster)} <span>(${entries.length} token${entries.length === 1 ? '' : 's'})</span></h2><div class="row">${cells}</div></section>`);
 }
 
 const html = `<!DOCTYPE html>

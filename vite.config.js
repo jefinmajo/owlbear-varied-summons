@@ -9,6 +9,13 @@ export default defineConfig(({ mode }) => ({
       ? { '@owlbear-rodeo/sdk': resolve(__dirname, 'preview/sdk-stub.js') }
       : {},
   },
+  server: {
+    watch: {
+      // The headless-browser profile lives under .cache and churns constantly;
+      // watching it spams reloads and slows the dev server to a crawl.
+      ignored: ['**/.cache/**', '**/dist/**'],
+    },
+  },
   build: {
     rollupOptions: {
       input: {
