@@ -364,7 +364,14 @@ function autocomplete(inputField, autocompleteList, optionsTrie) {
     const duringMatch = match.substring(matchStartIndex, matchEndIndex);
     const afterMatch = match.substring(matchEndIndex);
 
-    matchElement.innerHTML = beforeMatch + duringMatch.bold() + afterMatch;
+    // Built with text nodes rather than innerHTML: monster names come from
+    // monster-data.json, and a name containing markup should render literally
+    // instead of being parsed as HTML.
+    if (beforeMatch) matchElement.appendChild(document.createTextNode(beforeMatch));
+    const bold = document.createElement('b');
+    bold.textContent = duringMatch;
+    matchElement.appendChild(bold);
+    if (afterMatch) matchElement.appendChild(document.createTextNode(afterMatch));
 
     matchElement.addEventListener('click', async function () {
       onOptionClick(match);
