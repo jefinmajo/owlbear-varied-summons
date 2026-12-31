@@ -109,6 +109,22 @@ Extensions**.
 That URL is the live GitHub Pages deployment. To host your own, see
 [DEPLOY.md](DEPLOY.md).
 
+## Deploying
+
+The build produces relative asset paths so it works at a domain root or under a
+subpath. The manifest is the one exception: Owlbear resolves its paths
+inconsistently, so it is rewritten with fully qualified URLs at deploy time.
+
+```
+npm run build
+node scripts/write-manifest.mjs https://<your-base>
+node scripts/check-deploy.mjs https://<your-base>
+```
+
+`check-deploy.mjs` HEAD-checks every asset and flags root-absolute paths, which
+otherwise fail silently: the manifest loads, but the background page never
+registers its tool, so the extension appears installed with no sidebar icon.
+
 ## Running Locally
 
 ```
