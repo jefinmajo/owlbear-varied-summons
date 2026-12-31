@@ -4,8 +4,7 @@ import {
   loadVariantIndex,
   artOptions,
   varietyCount,
-  VariantPicker,
-  describeSummon
+  VariantPicker
 } from './variants.js';
 
 const ID = 'dev.pages.instant-summons';
@@ -49,8 +48,6 @@ function buildMonsterImage(monster, pointerPosition, squareSize) {
     }
   )
     .layer('CHARACTER')
-    .name(monster.displayName)
-    .plainText(monster.displayName)
     .position(getRoundedPosition(pointerPosition, monster.evenNumSquares(), squareSize))
     .metadata({ [METADATA_KEY]: { name: monster.displayName, art: monster.artName, source: monster.artSource } })
     .build();
@@ -139,12 +136,13 @@ export default async function placeCurrentMonster(pointerPosition) {
     return;
   }
 
-  const { monster, canonical, option, index } = resolved;
+  const { monster } = resolved;
+
+  // Measure the art so the footprint is derived from the real image. Without
+  // this a Huge dragon using 256px alternate art would render at ~1.4 cells
+  // instead of 3, which looks the same size as a commoner.
+  await monster.measure();
+
   const monsterImage = buildMonsterImage(monster, pointerPosition, squareSize);
   await OBR.scene.items.addItems([monsterImage]);
-
-  const label = describeSummon(monster.displayName, option, canonical, index);
-  if (option.source !== canonical.source || option.name !== canonical.name) {
-    OBR.notification.show(`Summoned ${label}`);
-  }
 }

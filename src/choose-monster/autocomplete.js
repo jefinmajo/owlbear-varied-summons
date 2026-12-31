@@ -246,9 +246,6 @@ async function onArtClick(option) {
 
   renderModeButtons(currentMonster.mode);
   renderArtGrid();
-
-  const where = option.source === 'TMT' ? 'alternate' : bookName(variantIndex, option.source);
-  OBR.notification.show(`Set ${currentMonster.name} to ${isCanonical ? 'default art' : `${where} art`}.`);
 }
 
 async function onModeClick(mode) {
@@ -340,8 +337,6 @@ async function onOptionClick(newMonsterName) {
   inputField.value = newMonsterName;
 
   await selectMonster(newMonsterName);
-
-  OBR.notification.show(`Set monster to ${newMonsterName}. Double click on the map to place.`);
 }
 
 function autocomplete(inputField, autocompleteList, optionsTrie) {
