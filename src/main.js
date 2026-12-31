@@ -1,6 +1,7 @@
 import OBR from '@owlbear-rodeo/sdk';
 import placeCurrentMonster, { resolveCurrentMonster } from '/src/place-monsters/place-monsters.js';
 import { describeSummon } from '/src/place-monsters/variants.js';
+import { assetUrl } from '/src/asset-url.js';
 
 const ID = 'dev.pages.instant-summons';
 const toolID = `${ID}/tool`;
@@ -17,7 +18,7 @@ function createInstantSummonsTool() {
     id: toolID,
     icons: [
       {
-        icon: '/circle-question-mark.svg',
+        icon: assetUrl('circle-question-mark.svg'),
         label: 'Instant Summons',
       },
     ],
@@ -43,7 +44,7 @@ function createPlaceMonstersToolMode() {
     id: toolModeID,
     icons: [
       {
-        icon: '/arrow-down.svg',
+        icon: assetUrl('arrow-down.svg'),
         label: 'Place Monsters',
         filter: {
           activeTools: [toolID],
@@ -62,7 +63,7 @@ function openChooseMonsterPopover(anchorElementId) {
     id: popoverID,
     height: POPOVER_HEIGHT,
     width: POPOVER_WIDTH,
-    url: '/choose-monster.html',
+    url: assetUrl('choose-monster.html'),
     anchorElementId: anchorElementId,
     anchorOrigin: {
       horizontal: 'CENTER',
@@ -80,7 +81,7 @@ function createChooseMonsterToolAction() {
     id: toolActionID,
     icons: [
       {
-        icon: '/circle-question-mark.svg',
+        icon: assetUrl('circle-question-mark.svg'),
         label: 'Choose Monster',
         filter: {
           activeTools: [toolID],
@@ -100,7 +101,7 @@ function createRerollToolAction() {
     id: rerollActionID,
     icons: [
       {
-        icon: '/dice.svg',
+        icon: assetUrl('dice.svg'),
         label: 'Reroll Token Art',
         filter: {
           activeTools: [toolID],
