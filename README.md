@@ -6,10 +6,7 @@ art per stat block**.
 This is a fork of [Instant Summons](https://github.com/christian-doucette/owlbear-instant-summons)
 by Christian Doucette. The original always uses the single canonical token for a
 monster. This version can pick a different official illustration each time you
-summon, so a fight with six guards does not look like six clones.## What counts as a variant
-
-Variants come in two tiers. **Both are keyed on the exact stat block name**, so a
-summoned `Veteran` is always a `Veteran` — never an `Ashen Veteran`.
+summon, so a fight with six guards does not look like six clones.
 
 ### Official tier
 
