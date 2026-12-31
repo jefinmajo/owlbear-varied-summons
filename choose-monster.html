@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/choose-monster.css" />
+</head>
+
+<body>
+  <div class="summons">
+    <div class="autocomplete">
+      <input id="monsterInputField" type="text" name="monsterInput" placeholder="Search Monsters" autocomplete="off"
+        autocorrect="off" autocapitalize="none" spellcheck="false">
+      <div id="monsterInputAutocomplete" class="autocomplete-items"></div>
+    </div>
+
+    <div id="monsterDetails" class="monster-details" hidden>
+      <div class="details-header">
+        <div class="details-titles">
+          <div id="monsterTitle" class="monster-title"></div>
+          <div id="monsterSubtitle" class="monster-subtitle"></div>
+        </div>
+        <div id="monsterMode" class="mode-badge"></div>
+      </div>
+
+      <div class="mode-row" role="group" aria-label="Token art mode">
+        <button type="button" class="mode-button" data-mode="random">Random each</button>
+        <button type="button" class="mode-button" data-mode="sticky">Random once</button>
+        <button type="button" class="mode-button" data-mode="default">Same art</button>
+      </div>
+
+      <div id="modeHint" class="mode-hint"></div>
+
+      <label class="variety-row" for="varietyToggle">
+        <input type="checkbox" id="varietyToggle" class="variety-check" />
+        <span class="variety-text">
+          <span class="variety-title">Include alternate art</span>
+          <span id="varietyNote" class="variety-note"></span>
+        </span>
+      </label>
+
+      <div id="artGrid" class="art-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/choose-monster/autocomplete.js"></script>
+</body>
+
+</html>

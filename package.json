@@ -1,0 +1,26 @@
+{
+  "name": "instant-summons-varied",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:ui": "vite --mode preview --open /preview.html",
+    "build": "vite build",
+    "preview": "vite preview",
+    "variants": "node scripts/build-variants.mjs",
+    "test": "node scripts/test-variants.mjs && node scripts/test-toggle.mjs && node scripts/test-shared-state.mjs",
+    "check-urls": "node scripts/check-urls.mjs && node scripts/check-variety-urls.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "lint": "eslint src --rule {\"linebreak-style\":\"off\"}"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "vite": "^5.0.11"
+  },
+  "dependencies": {
+    "@owlbear-rodeo/sdk": "^2.2.0"
+  }
+}
+
+

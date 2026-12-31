@@ -1,0 +1,9 @@
+{
+  "name": "Varied Summons",
+  "version": "1.1.0",
+  "manifest_version": 1,
+  "author": "Based on Instant Summons by Christian Doucette",
+  "background_url": "/index.html",
+  "icon": "/instant-summons-logo.png",
+  "description": "Instantly summon DnD 5e monster tokens, with alternate art for the same stat block"
+}
