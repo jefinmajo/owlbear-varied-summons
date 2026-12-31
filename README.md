@@ -95,36 +95,19 @@ monster in the tool metadata, so it survives closing the popover.
 
 ## Installing
 
-Build and host the `dist/` folder anywhere static (Cloudflare Pages, Netlify,
-GitHub Pages, Vercel), then paste the manifest link into Owlbear's *Add Custom
-Extension* box:
+Paste this into Owlbear Rodeo under **Settings → Extensions → Add Custom
+Extension**:
 
 ```
-https://<your-deployment>/manifest.json
+https://jefinmajo.github.io/owlbear-varied-summons/manifest.json
 ```
 
 The extension is GM-only, matching the original (the monster list is a spoiler).
+Rooms you already created also need it enabled under **Room settings →
+Extensions**.
 
-### Deploying to Cloudflare Pages
-
-This is what the original uses, and it is free:
-
-```
-npm run build
-npx wrangler pages deploy dist --project-name varied-summons
-```
-
-Wrangler prints the deployment URL; the manifest link is that URL plus
-`/manifest.json`. Re-run the two commands to update.
-
-### Deploying to GitHub Pages
-
-```
-npm run build
-```
-
-Then publish `dist/` to a `gh-pages` branch, or point Pages at it. Note the
-manifest must be reachable at a path ending in `/manifest.json`.
+That URL is the live GitHub Pages deployment. To host your own, see
+[DEPLOY.md](DEPLOY.md).
 
 ## Running Locally
 
