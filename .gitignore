@@ -138,3 +138,10 @@ preview_check.html
 pm.js
 lint.json
 
+
+# scratch API responses
+*_resp.json
+authuser.json
+repo_body.json
+pages_body.json
+scopes.txt
