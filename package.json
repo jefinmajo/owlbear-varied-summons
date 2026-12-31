@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "variants": "node scripts/build-variants.mjs",
-    "test": "node scripts/test-variants.mjs && node scripts/test-toggle.mjs && node scripts/test-shared-state.mjs",
+    "test": "node scripts/test-manifest.mjs && node scripts/test-variants.mjs && node scripts/test-toggle.mjs && node scripts/test-shared-state.mjs",
     "check-urls": "node scripts/check-urls.mjs && node scripts/check-variety-urls.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "lint": "eslint src --rule {\"linebreak-style\":\"off\"}"
